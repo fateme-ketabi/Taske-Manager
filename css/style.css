@@ -6,6 +6,7 @@ body{
     background-color: lightblue;
     margin: 50px  200px;
     border-radius: 20px;
+    box-shadow: 2px 2px 5px gray;
 }
 
 #title{
