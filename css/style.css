@@ -1,0 +1,105 @@
+body{
+    direction: rtl;
+
+}
+#body{
+    background-color: lightblue;
+    margin: 50px  200px;
+    border-radius: 20px;
+}
+
+#title{
+    text-align: center;
+    padding: 20px;
+    margin: 50px;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    
+}
+#list{
+    background-color: aliceblue;
+    box-sizing: border-box;
+    border-radius: 35px;
+    margin-right: 100px;
+    margin-left:100px; 
+    box-shadow: 2px 2px 5px gray;   
+}
+
+#taskInput {
+  border: none;
+  background-color: bisque;
+  border-radius:15px;
+  margin: 25px;
+  margin-right: 30px;
+  padding: 10px;
+  box-sizing: border-box;
+  box-shadow: 2px 2px 5px rgb(152, 70, 152);
+
+}
+#addBtn {
+   
+  text-align: center;  
+  background-color: aqua;
+  border-radius: 15px;
+  font-size: 16;
+  padding: 5px;
+  margin: 5px;
+  box-shadow: 2px 2px 5px gray;
+  cursor: pointer;
+
+}
+.delete , .edit{
+    margin: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    background-color: aliceblue;
+    box-shadow: 2px 2px 5px gray;
+    box-sizing: border-box;
+    cursor: pointer;
+    
+}
+
+ #addBtn:hover{
+    background-color: lightgreen;
+} 
+.delete:hover{
+    background-color: lightcoral;
+}
+.edit:hover{
+     background-color: lightgreen;
+}
+.task-text{
+    text-align:justify;
+    margin-left: 30px;
+
+}
+
+#counter{
+    background-color: blue;
+    padding: 10px;
+    margin: 20px  50%;
+    color: aliceblue;
+    display: inline-block;
+    width: 100px;
+    height: 35px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.check {
+  display: none;
+  color: green;
+   margin: 20px;
+}
+.completed .check{
+    display: inline;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+    
+}
+
+
