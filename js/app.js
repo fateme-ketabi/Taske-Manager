@@ -1,4 +1,3 @@
-let tasks= JSON.parse(localStorage.getItem("tasks") )|| [];
 
 const title = document.querySelector("#title");
 title.textContent = "کارهای امروز ";
@@ -6,43 +5,40 @@ const input = document.querySelector("#taskInput");
 const button = document.querySelector("#addBtn");
 const taskList = document.querySelector("#taskList");
 const _counter = document.querySelector("#counter");
+const modeBtn = document.querySelector("#btnmode");
+const body = document.querySelector("body");
+const Btns = document.querySelector("#Btns");
+const searchInput = document.querySelector("#searchInput")
 
 
-function addTask(){
-  const taskText = input.value
-   if(!taskText.trim()){
-   input.focus();
-   return;
- }
-  tasks.push({
-    id : Date.now(),
-    text: taskText ,
-    completed : false
-  })
-  saveTasks();
-  input.value = "";
-  input.focus();
-  counter();
-  render();
-}
+let tasks= JSON.parse(localStorage.getItem("tasks") ) || [];
+let mode= JSON.parse(localStorage.getItem("changeMode")) || {
+  name : "editmode" ,
+  dark : false
+} 
 
-function render(TaskArray=tasks){
+function changeMode(mode){
+  if(mode.dark){
+    body.classList.add("dark")
+    modeBtn.textContent="Dark Mode 🌙"
+  }else{
+    
+    body.classList.remove("dark")
+    modeBtn.textContent="Light Mode ☀️"
 
- taskList.innerHTML = "";
-
- TaskArray.forEach((task)=>{
-
-    const li = createTaskElement(task);
-    taskList.append(li);
-
- });
-
+  
+  }
 }
 
 function saveTasks(){
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+function saveMode(){
+   
+  localStorage.setItem("changeMode" , JSON.stringify(mode));
+
+}
 
 function createTaskElement(task){
 
@@ -67,14 +63,49 @@ function createTaskElement(task){
   editBtn.textContent = "ویرایش";
   editBtn.classList.add("edit");
 
+
   li.appendChild(check);
   li.appendChild(span);
   li.appendChild(editBtn);
   li.appendChild(deleteBtn);
-
+  
   return li
     
 }
+
+
+function render(TaskArray=tasks){
+
+ taskList.innerHTML = "";
+
+ TaskArray.forEach((task)=>{
+
+    const li = createTaskElement(task);
+    taskList.append(li);
+ },
+);
+
+}
+function addTask(){
+  const taskText = input.value
+   if(!taskText.trim()){
+   input.focus();
+   return;
+ }
+  tasks.push({
+    id : Date.now(),
+    text: taskText ,
+    completed : false
+  })
+  saveTasks();
+  input.value = "";
+  input.focus();
+  counter();
+  render();
+}
+
+
+
 
  
 const counter=(TaskArray = tasks)=>{
@@ -102,6 +133,16 @@ function toggleCompleted(id){
    
   saveTasks();
   render();
+
+}
+
+function togglemode(){
+
+  mode.dark = !mode.dark   
+
+  changeMode(mode);
+  saveMode();
+
 
 }
 
@@ -136,18 +177,59 @@ function editTask(id){
   editInput.addEventListener("blur",savedChange)  
 }
 
+let currenFilter = "all" ;
 
+function filterTask(type){
+ 
+  currenFilter = type
+  
+  if(currenFilter==="completed"){
+    
+    const filterTasks = tasks.filter((task)=>task.completed)
+    render(filterTasks)
+    counter(filterTasks)
 
-input.addEventListener("keydown",(event)=>{
-  if(event.key ==="Enter"){
-    addTask();
+  }if(currenFilter==="NotCompleted"){
+
+    const filterTasks = tasks.filter((task)=> !task.completed)
+
+    render(filterTasks)
+    counter(filterTasks)
+
+  }if(currenFilter==="all"){
+    render(tasks)
+    counter(tasks)
   }
+}
 
-})
+function search (){
 
-button.addEventListener("click", addTask)
+  if(currenFilter==="completed"){
+      
+  const filterTasks = tasks.filter((task)=>{
+    return  task.text.includes(searchInput.value) && task.completed
+  })
+  render(filterTasks);
+  counter(filterTasks);
 
-render();
+}if(currenFilter==="NotCompleted"){
+  
+  const filterTasks = tasks.filter((task)=>{
+    return  task.text.includes(searchInput.value) && !task.completed
+  })
+  render(filterTasks);
+  counter(filterTasks);
+
+}if(currenFilter==="all"){
+
+  const filterTask= tasks.filter((task)=>{
+    return  task.text.includes(searchInput.value)
+  })
+
+  render(filterTask)
+  counter(filterTask)
+}
+}
 
 taskList.addEventListener("click", (event) => {
   if (event.target.classList.contains("delete")) {
@@ -164,3 +246,32 @@ taskList.addEventListener("click", (event) => {
     editTask(id);
   }
 });
+
+
+input.addEventListener("keydown",(event)=>{
+  if(event.key ==="Enter"){
+    addTask();
+  }
+  
+})
+
+button.addEventListener("click", addTask)
+
+modeBtn.addEventListener("click",togglemode)
+
+Btns.addEventListener("click",(event)=>{
+  if(event.target.id==="alltasks"){ 
+    filterTask("all")
+  }else if(event.target.id==="completedTask"){
+    filterTask("completed");
+  }else if(event.target.id==="NotCompletedTask"){
+    filterTask("NotCompleted");
+  }
+})
+
+searchInput.addEventListener("input",search)
+
+counter();
+render();
+searchInput.value=''
+changeMode(mode);

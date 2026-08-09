@@ -2,6 +2,17 @@ body{
     direction: rtl;
 
 }
+.dark{
+    background-color: rgb(93, 85, 110);
+}
+.dark #list{
+
+    background-color: rgb(111, 79, 116);
+    color: aliceblue;
+}
+.dark #body{
+    background-color: rgb(154, 111, 194);
+}
 #body{
     background-color: lightblue;
     margin: 50px  200px;
@@ -14,7 +25,8 @@ body{
     padding: 20px;
     margin: 50px;
     color: white;
-    text-shadow: 2px 2px 5px black;
+    text-shadow: 2px 2px 5px purple;
+
     
 }
 #list{
@@ -42,7 +54,6 @@ body{
   text-align: center;  
   background-color: aqua;
   border-radius: 15px;
-  font-size: 16;
   padding: 5px;
   margin: 5px;
   box-shadow: 2px 2px 5px gray;
@@ -101,6 +112,10 @@ body{
     text-decoration: line-through;
     opacity: 0.5;
     
+}
+
+#Btns {
+    margin-right:650px;
 }
 
 
